@@ -10,6 +10,7 @@ export default function Layout() {
         <span className="brand">DeployPulse</span>
         <nav>
           <NavLink to="/" end>Dashboard</NavLink>
+          <NavLink to="/services">Services</NavLink>
         </nav>
         <div className="navbar-user">
           <span>{user.name}</span>

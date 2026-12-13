@@ -1,6 +1,7 @@
 const Service = require('../models/Service');
 const ApiError = require('../utils/ApiError');
 const asyncHandler = require('../utils/asyncHandler');
+const Deployment = require('../models/Deployment');
 
 // Pick only the fields a client may set (prevents setting `owner` from the request body).
 const pickFields = ({ name, description, repoUrl }) => ({ name, description, repoUrl });
@@ -32,7 +33,9 @@ const updateService = asyncHandler(async (req, res) => {
 const deleteService = asyncHandler(async (req, res) => {
   const service = await Service.findOneAndDelete({ _id: req.params.id, owner: req.user._id });
   if (!service) throw new ApiError(404, 'Service not found');
-  res.json({ success: true, data: { message: 'Service deleted' } });
+  // Remove the service's deployments too, so no orphaned records are left behind.
+  const { deletedCount } = await Deployment.deleteMany({ service: service._id, owner: req.user._id });
+  res.json({ success: true, data: { message: 'Service deleted', deletedDeployments: deletedCount } });
 });
 
 module.exports = { listServices, createService, updateService, deleteService };
