@@ -5,6 +5,8 @@ const morgan = require('morgan');
 
 const healthRoutes = require('./routes/healthRoutes');
 const authRoutes = require('./routes/authRoutes');
+const serviceRoutes = require('./routes/serviceRoutes');
+const deploymentRoutes = require('./routes/deploymentRoutes');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -17,7 +19,8 @@ app.use(express.json({ limit: '10kb' })); // parse JSON bodies, cap their size
 
 app.use('/api/health', healthRoutes);
 app.use('/api/auth', authRoutes);
-
+app.use('/api/services', serviceRoutes);
+app.use('/api/deployments', deploymentRoutes);
 app.use(notFound);     // must come after all routes
 app.use(errorHandler); // must be last
 
