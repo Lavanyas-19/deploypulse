@@ -21,3 +21,12 @@ export const formatDuration = (ms) => {
   if (hours < 24) return `${hours}h ${minutes % 60}m`;
   return `${Math.floor(hours / 24)}d ${hours % 24}h`;
 };
+export const formatFrequency = (perDay) => {
+  if (perDay == null) return 'N/A';
+  if (perDay === 0) return '0 / week';
+  return perDay >= 1 ? `${perDay.toFixed(1)} / day` : `${(perDay * 7).toFixed(1)} / week`;
+};
+
+export const formatPercent = (value) => (value == null ? 'N/A' : `${value.toFixed(1)}%`);
+
+export const formatDurationOrNA = (ms) => (ms == null ? 'N/A' : formatDuration(ms));

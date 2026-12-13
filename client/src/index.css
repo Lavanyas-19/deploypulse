@@ -98,3 +98,25 @@ th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: u
   .form-grid-3 { grid-template-columns: 1fr; }
   .span-3 { grid-column: span 1; }
 }
+.overall { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+.overall p { margin: 4px 0 0; font-size: 0.9rem; }
+.metric-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 16px; }
+.metric-card { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.metric-title { font-size: 0.85rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.metric-value { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.metric-hint { font-size: 0.82rem; color: var(--muted); }
+.level { display: inline-block; padding: 3px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+.level-elite { background: #dcfae6; color: #067647; }
+.level-high { background: #d1fadf; color: #027a48; }
+.level-medium { background: #fef0c7; color: #b54708; }
+.level-low { background: #fee4e2; color: #b42318; }
+.level-none { background: #f2f4f7; color: #667085; }
+.chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.chart-grid .card:first-child { grid-column: span 2; }
+.chart-box { height: 260px; width: 100%; }
+.footnote { font-size: 0.82rem; margin-top: 16px; }
+@media (max-width: 960px) { .metric-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) {
+  .metric-grid, .chart-grid { grid-template-columns: 1fr; }
+  .chart-grid .card:first-child { grid-column: span 1; }
+}
