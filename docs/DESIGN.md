@@ -30,3 +30,13 @@ Response format: `{ success: true, data }` or `{ success: false, message, errors
 
 ## Architecture
 Routes -> controllers -> services -> models. Middleware handles authentication, validation and errors. All queries are scoped to the logged-in user.
+
+## Design decisions (after review)
+- **Time:** Dates are stored as Mongoose `Date` (UTC). The API accepts and returns ISO 8601 timestamps; the UI displays local time.
+- **Default range:** The last 30 days, with a user-selectable date range.
+- **Default environment:** `production` for all DORA metrics, since DORA measures delivery to production. Users can switch the environment filter.
+- **Definitions:** "Total deployments" means all deployments matching the current filters.
+- **Empty data:** If there is nothing to compute, a metric returns `null` and the UI shows "N/A". Deployment frequency is `0` when there are no successful deployments. A failure rate is never shown as 0% when there are no deployments.
+- **Validation:** Cross-field rules (`deployedAt` vs `commitTime`, `restoredAt` rules) use a Mongoose `pre('validate')` hook. Metric calculations also skip negative durations as a safeguard.
+- **Data isolation:** Every query filters by `owner`. Accessing another user's record returns 404, not 403, so record existence isn't revealed.
+- **Service names:** A unique compound index on `(owner, name)`.
