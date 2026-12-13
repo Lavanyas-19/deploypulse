@@ -11,6 +11,7 @@ export default function Layout() {
         <nav>
           <NavLink to="/" end>Dashboard</NavLink>
           <NavLink to="/services">Services</NavLink>
+          <NavLink to="/deployments">Deployments</NavLink>
         </nav>
         <div className="navbar-user">
           <span>{user.name}</span>
