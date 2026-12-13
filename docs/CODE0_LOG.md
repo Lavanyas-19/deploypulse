@@ -16,3 +16,11 @@
 - What it produced: A list of suggestions on timestamps, metric definitions, empty-data handling, ownership checks and field types.
 - What I verified myself: I checked each suggestion against our stack. I rejected the "DB trigger" idea (not applicable to MongoDB; I used a Mongoose pre-validate hook instead), the unique-name-across-owners point (already handled by a compound index) and the "immutable history" note (irrelevant). I also corrected its advice to return 0 for empty metrics, because 0 would misleadingly look like top performance; I chose `null` and "N/A". It missed that DORA metrics should default to production deployments, so I added that.
 - Outcome: `DESIGN.md` now has a "Design decisions" section with the accepted changes.
+
+
+## Activity 2: Express server skeleton
+- Date/time: 13/12/2026
+- What I asked Code0: To create an Express backend skeleton (database config, ApiError, asyncHandler, notFound and error-handling middleware, health route, app.js, server.js) following docs/DESIGN.md, and to show me its plan first.
+- What it produced: A written plan with 3 tasks. Its plan reviewer flagged a missing Context and Verification section, so I asked Code0 to patch the plan. I approved it, then ran the tasks. Code0 wrote the skeleton files before the OpenRouter free-tier limit (50 requests/day) stopped the turn after 25 requests.
+- What I verified myself: I cancelled further requests instead of spending more of the limit, confirmed in the Explorer that the files existed, started the server with `npm run dev`, and tested GET /api/health (returns success: true) and an unknown route (returns a JSON 404). I also confirmed that `.env` is not tracked by Git.
+- Outcome: A working backend skeleton connected to MongoDB Atlas. Known limitation: the free OpenRouter tier limits how much Code0 can do per day.
