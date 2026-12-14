@@ -90,17 +90,17 @@ export default function ServicesPage() {
           <label>
             Name
             <input name="name" value={form.name} onChange={update} placeholder="payments-api" />
-            {fieldErrors.name && <span className="field-error">{fieldErrors.name}</span>}
+            {fieldErrors.name && <span role="alert" className="field-error">{fieldErrors.name}</span>}
           </label>
           <label>
             Repository URL (optional)
             <input name="repoUrl" value={form.repoUrl} onChange={update} placeholder="https://github.com/org/repo" />
-            {fieldErrors.repoUrl && <span className="field-error">{fieldErrors.repoUrl}</span>}
+            {fieldErrors.repoUrl && <span role="alert" className="field-error">{fieldErrors.repoUrl}</span>}
           </label>
           <label className="span-2">
             Description (optional)
             <input name="description" value={form.description} onChange={update} />
-            {fieldErrors.description && <span className="field-error">{fieldErrors.description}</span>}
+            {fieldErrors.description && <span role="alert" className="field-error">{fieldErrors.description}</span>}
           </label>
         </div>
 
@@ -127,9 +127,9 @@ export default function ServicesPage() {
             <table>
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Description</th>
-                  <th>Repository</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Description</th>
+                  <th scope="col">Repository</th>
                   <th />
                 </tr>
               </thead>
